@@ -1,92 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>POCKET GPT SIGNALS PRO</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080d18;color:white;
- font-family:Arial,sans-serif;padding:20px
-}
-header{text-align:center;padding:15px}
-h1{font-size:23px;color:#27e6d0}
-.sub{color:#8995aa;font-size:12px}
-.card{
- background:#111b2c;border:1px solid #26364d;
- border-radius:16px;padding:17px;margin:15px 0
-}
-label{display:block;color:#9ba9bc;margin-bottom:9px}
-select,button{
- width:100%;padding:15px;border-radius:10px;
- border:1px solid #30415a;background:#17263b;
- color:white;font-size:16px;margin-bottom:14px
-}
-button{
- background:#00cbb0;color:#06151b;
- font-weight:bold;border:0
-}
-.chart{
- height:150px;display:flex;align-items:center;
- justify-content:center;color:#71839c;
- border:1px dashed #34465e;border-radius:12px
-}
-.status{text-align:center;color:#a4b1c4;font-size:13px}
-.footer{text-align:center;color:#718096;font-size:11px}
+body{margin:0;background:#080d18;color:white;font-family:Arial;padding:15px}
+header{text-align:center;padding:12px}
+h2{color:#27e6d0;margin:5px}
+small{color:#8c9bb0}
+.card{background:#111b2c;border:1px solid #26364d;border-radius:15px;padding:15px;margin:13px 0}
+label{display:block;color:#9ba9bc;margin:10px 0}
+select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #30415a;background:#17263b;color:white;font-size:15px}
+button{background:#00cbb0;color:#06151b;font-weight:bold;border:0;margin-top:13px}
+#chart{height:390px;width:100%}
+.status{text-align:center;color:#a4b1c4;font-size:13px;margin-top:12px}
 </style>
 </head>
 <body>
 <header>
-<h1>POCKET GPT SIGNALS PRO</h1>
-<div class="sub">AI TRADING ANALYZER</div>
+<h2>POCKET GPT SIGNALS PRO</h2>
+<small>AI TRADING ANALYZER</small>
 </header>
 
 <div class="card">
-<label>Вибери валютну пару</label>
-<select id="pair">
-<option>EUR/USD</option>
-<option>GBP/USD</option>
-<option>USD/JPY</option>
-<option>AUD/USD</option>
-<option>EUR/USD OTC</option>
-<option>GBP/USD OTC</option>
-<option>USD/JPY OTC</option>
-<option>AUD/USD OTC</option>
+<label>Валютна пара</label>
+<select id="pair" onchange="loadChart()">
+<option value="FX:EURUSD">EUR/USD</option>
+<option value="FX:GBPUSD">GBP/USD</option>
+<option value="FX:USDJPY">USD/JPY</option>
+<option value="FX:AUDUSD">AUD/USD</option>
+<option value="FX:USDCAD">USD/CAD</option>
+<option value="FX:USDCHF">USD/CHF</option>
 </select>
 
-<label>Час аналізу</label>
-<select id="time">
-<option>1 хвилина</option>
-<option>5 хвилин</option>
-<option>15 хвилин</option>
+<label>Таймфрейм графіка</label>
+<select id="interval" onchange="loadChart()">
+<option value="1">1 хвилина</option>
+<option value="5">5 хвилин</option>
+<option value="15">15 хвилин</option>
+<option value="30">30 хвилин</option>
+<option value="60">1 година</option>
 </select>
+</div>
 
-<label>Графік</label>
-<div class="chart">Графік підключимо наступним етапом</div>
+<div class="card">
+<label>Графік ринку</label>
+<div id="chart"></div>
+<small>Дані TradingView. Це звичайний Forex, не OTC.</small>
+</div>
 
-<br>
+<div class="card">
 <button onclick="analyze()">АНАЛІЗ РИНКУ</button>
 <div class="status" id="result">
-Очікування аналізу...
+Очікування підключення системи аналізу...
 </div>
 </div>
 
 <div class="card">
 <h3>Історія сигналів</h3>
-<div class="status">Поки що сигналів немає</div>
-</div>
-
-<div class="footer">
-POCKET GPT SIGNALS PRO • VERSION 1.0
+<div class="status">Сигналів поки немає</div>
 </div>
 
 <script>
-function analyze(){
- document.getElementById("result").innerText =
- "Очікуємо підключення реальних котирувань. Сигнал поки не формується.";
+function loadChart(){
+ const symbol=document.getElementById('pair').value;
+ const interval=document.getElementById('interval').value;
+ const chart=document.getElementById('chart');
+ chart.innerHTML='';
+ const s=document.createElement('script');
+ s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+ s.async=true;
+ s.innerHTML=JSON.stringify({
+  autosize:true,
+  symbol:symbol,
+  interval:interval,
+  timezone:'Etc/UTC',
+  theme:'dark',
+  style:'1',
+  locale:'en',
+  allow_symbol_change:false,
+  calendar:false,
+  support_host:'https://www.tradingview.com'
+ });
+ chart.appendChild(s);
 }
+function analyze(){
+ document.getElementById('result').innerText=
+ 'Аналізатор ще підключається. Сигнал не сформовано.';
+}
+loadChart();
 </script>
 </body>
 </html>
