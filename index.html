@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POCKET GPT SIGNALS PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;padding:20px
+}
+header{text-align:center;padding:15px}
+h1{font-size:23px;color:#27e6d0}
+.sub{color:#8995aa;font-size:12px}
+.card{
+ background:#111b2c;border:1px solid #26364d;
+ border-radius:16px;padding:17px;margin:15px 0
+}
+label{display:block;color:#9ba9bc;margin-bottom:9px}
+select,button{
+ width:100%;padding:15px;border-radius:10px;
+ border:1px solid #30415a;background:#17263b;
+ color:white;font-size:16px;margin-bottom:14px
+}
+button{
+ background:#00cbb0;color:#06151b;
+ font-weight:bold;border:0
+}
+.chart{
+ height:150px;display:flex;align-items:center;
+ justify-content:center;color:#71839c;
+ border:1px dashed #34465e;border-radius:12px
+}
+.status{text-align:center;color:#a4b1c4;font-size:13px}
+.footer{text-align:center;color:#718096;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<h1>POCKET GPT SIGNALS PRO</h1>
+<div class="sub">AI TRADING ANALYZER</div>
+</header>
+
+<div class="card">
+<label>Вибери валютну пару</label>
+<select id="pair">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>AUD/USD</option>
+<option>EUR/USD OTC</option>
+<option>GBP/USD OTC</option>
+<option>USD/JPY OTC</option>
+<option>AUD/USD OTC</option>
+</select>
+
+<label>Час аналізу</label>
+<select id="time">
+<option>1 хвилина</option>
+<option>5 хвилин</option>
+<option>15 хвилин</option>
+</select>
+
+<label>Графік</label>
+<div class="chart">Графік підключимо наступним етапом</div>
+
+<br>
+<button onclick="analyze()">АНАЛІЗ РИНКУ</button>
+<div class="status" id="result">
+Очікування аналізу...
+</div>
+</div>
+
+<div class="card">
+<h3>Історія сигналів</h3>
+<div class="status">Поки що сигналів немає</div>
+</div>
+
+<div class="footer">
+POCKET GPT SIGNALS PRO • VERSION 1.0
+</div>
+
+<script>
+function analyze(){
+ document.getElementById("result").innerText =
+ "Очікуємо підключення реальних котирувань. Сигнал поки не формується.";
+}
+</script>
+</body>
+</html>
