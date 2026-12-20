@@ -114,6 +114,13 @@ async function analyze(){
  }
 }
 loadChart();
+analyze();
+
+setInterval(() => {
+  if (!document.hidden) {
+    analyze();
+  }
+}, 60000);
 </script>
 </body>
 </html>
