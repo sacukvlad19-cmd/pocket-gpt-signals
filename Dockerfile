@@ -9,4 +9,4 @@ COPY . .
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "python bot.py & gunicorn --bind 0.0.0.0:$PORT server:app"]
+CMD ["sh", "start.sh"]
