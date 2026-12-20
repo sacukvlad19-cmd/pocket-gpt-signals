@@ -62,7 +62,8 @@ def reply(message):
         answer = ask_gpt(message.text or "")
         bot.reply_to(message, answer)
     except Exception as e:
-        print("Помилка:", e)
+        import traceback
+        traceback.print_exc()
         bot.reply_to(
             message,
             "Вибач, сталася помилка. Спробуй ще раз."
